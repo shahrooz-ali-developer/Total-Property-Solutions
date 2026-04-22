@@ -63,7 +63,7 @@
 /* ===== IMAGE ===== */
 .features-image-wrapper {
   width: 100%;
-  min-height: 272px;
+  min-height: 163px;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -181,7 +181,7 @@
   }
 
   .features-image-wrapper {
-    min-height: 256px;
+    min-height: 154px;
   }
 
   .features-headline {
@@ -213,7 +213,7 @@
   }
 
   .features-image-wrapper {
-    min-height: 224px;
+    min-height: 134px;
     order: -1;
     width: 100%;
     box-sizing: border-box;
@@ -283,7 +283,7 @@
   }
 
   .features-image-wrapper {
-    min-height: 192px;
+    min-height: 115px;
     width: 100%;
     box-sizing: border-box;
     overflow: hidden;
@@ -346,7 +346,7 @@
   }
 
   .features-image-wrapper {
-    min-height: 176px;
+    min-height: 105px;
     width: 100%;
     box-sizing: border-box;
     overflow: hidden;
