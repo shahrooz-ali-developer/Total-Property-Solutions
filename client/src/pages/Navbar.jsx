@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Search, Menu, X } from "lucide-react";
 import "./style/navbar.css";
 import logo from "../assets/logoo2.png";
@@ -9,8 +10,22 @@ export default function Navbar() {
   const [activeLink, setActiveLink] = useState("Home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
+  
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const links = ["Home", "Properties", "Services", "About", "Contact"];
+  const links = ["Home", "Services", "About", "Contact"];
+
+  useEffect(() => {
+    // Set active link based on current route
+    const pathMap = {
+      "/": "Home",
+      "/services": "Services",
+      "/about": "About",
+      "/contact": "Contact"
+    };
+    setActiveLink(pathMap[location.pathname] || "Home");
+  }, [location.pathname]);
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 50);
@@ -38,6 +53,16 @@ export default function Navbar() {
     setActiveLink(name);
     setMenuOpen(false);
 
+    // Route mapping
+    const routeMap = {
+      "Home": "/",
+      "Services": "/services",
+      "About": "/about",
+      "Contact": "/contact"
+    };
+
+    navigate(routeMap[name]);
+
     const link = e.currentTarget;
     const ripple = document.createElement("span");
     const rect = link.getBoundingClientRect();
@@ -62,7 +87,12 @@ export default function Navbar() {
       ].join(" ")}
     >
       {/* Logo */}
-      <a href="/" className="logo">
+      <a href="/" onClick={(e) => {
+        e.preventDefault();
+        navigate("/");
+        setActiveLink("Home");
+        setMenuOpen(false);
+      }} className="logo">
         <img src={logo} alt="Total Property Solutions Pvt Limited" />
       </a>
 
